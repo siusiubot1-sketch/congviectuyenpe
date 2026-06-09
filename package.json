@@ -1,0 +1,14 @@
+{
+  "name": "webcongvien",
+  "version": "1.0.0",
+  "description": "Website quản trị giao việc edit clip cho nhân viên",
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "xlsx": "^0.18.5"
+  }
+}
