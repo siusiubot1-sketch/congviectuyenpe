@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "start": "node --no-warnings server.js",
-    "dev": "node --no-warnings --watch server.js"
+    "dev": "node --no-warnings --watch server.js",
+    "seed": "node seed-demo.js"
+  },
+  "engines": {
+    "node": ">=22.5"
   },
   "dependencies": {
     "express": "^4.19.2",

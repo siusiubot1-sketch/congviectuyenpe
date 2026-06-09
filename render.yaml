@@ -1,0 +1,22 @@
+# Cấu hình deploy lên Render (https://render.com)
+# Cách dùng: Render Dashboard -> New + -> Blueprint -> chọn repo này -> Apply.
+services:
+  - type: web
+    name: congviectuyenpe
+    runtime: node
+    plan: free                      # gói miễn phí (có link công khai, ngủ sau 15' không dùng)
+    buildCommand: npm install
+    startCommand: node --no-warnings server.js
+    healthCheckPath: /
+    autoDeploy: true                # tự deploy lại mỗi khi push lên GitHub
+    envVars:
+      - key: NODE_VERSION
+        value: 24.13.0
+
+    # ----- GIỮ DỮ LIỆU LÂU DÀI (tùy chọn, cần gói trả phí của Render) -----
+    # Gói free dùng đĩa tạm -> dữ liệu (data.db) sẽ reset mỗi lần deploy lại.
+    # Muốn giữ dữ liệu: nâng plan, bỏ comment khối dưới và thêm envVar DATA_DIR=/var/data
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1

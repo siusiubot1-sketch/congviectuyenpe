@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const db = new DatabaseSync(path.join(__dirname, 'data.db'));
+// Khi deploy có gắn ổ đĩa bền, đặt biến môi trường DATA_DIR trỏ tới ổ đó để giữ dữ liệu.
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+export const db = new DatabaseSync(path.join(DATA_DIR, 'data.db'));
 
 db.exec(`
   PRAGMA journal_mode = WAL;
