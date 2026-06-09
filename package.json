@@ -4,15 +4,17 @@
   "description": "Website quản trị giao việc edit clip cho nhân viên",
   "type": "module",
   "scripts": {
-    "start": "node --no-warnings server.js",
-    "dev": "node --no-warnings --watch server.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
     "seed": "node seed-demo.js"
   },
   "engines": {
-    "node": ">=22.5"
+    "node": ">=18.18"
   },
   "dependencies": {
     "express": "^4.19.2",
+    "pg": "^8.13.1",
+    "pg-mem": "^3.0.5",
     "xlsx": "^0.18.5"
   }
 }
